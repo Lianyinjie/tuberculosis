@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>结核病防控 · 思政情景模拟 | 病原生物学课程</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px;
+            color: #1e2a3a;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 36px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 20px 24px 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            color: #2c7da0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .badge {
+            background: #f4b942;
+            color: #2d4a2c;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        .user-info {
+            background: #f8fafc;
+            border-radius: 28px;
+            padding: 16px 18px;
+            margin-bottom: 24px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .user-info input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-top: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .info-row input {
+            flex: 1;
+        }
+
+        .question-area {
+            margin: 20px 0;
+        }
+
+        .q-num {
+            background: #2c7da0;
+            color: white;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.35;
+            color: #1e4a6e;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .option-item {
+            background: #fefefe;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 60px;
+            padding: 12px 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 500;
+        }
+
+        .option-item.selected {
+            background: #e6f7ff;
+            border-color: #2c7da0;
+            box-shadow: 0 2px 6px rgba(44,125,160,0.2);
+        }
+
+        .option-letter {
+            background: #cbd5e1;
+            color: #1e293b;
+            width: 32px;
+            height: 32px;
+            border-radius: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .option-item.selected .option-letter {
+            background: #2c7da0;
+            color: white;
+        }
+
+        .warning-msg {
+            background: #fff1e0;
+            border-left: 5px solid #e67e22;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #b45f1b;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #3498db;
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1;
+        }
+
+        button.secondary {
+            background: #95a5a6;
+        }
+
+        button.warning {
+            background: #e67e22;
+        }
+
+        button.danger {
+            background: #c0392b;
+        }
+
+        button:hover {
+            filter: brightness(0.94);
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-box {
+            background: #e8f4f8;
+            border-radius: 28px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .score-circle {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: #2c7da0;
+        }
+
+        .path-log {
+            background: #fef9e6;
+            border-radius: 20px;
+            padding: 14px;
+            font-size: 0.8rem;
+            max-height: 280px;
+            overflow-y: auto;
+            margin-top: 16px;
+        }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #6c8b9e;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 16px;
+            }
+            .question-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card" id="app">
+        <div class="header">
+            <h1>🫁 结核病防控 · 情景推演</h1>
+            <div class="badge">课程思政 · 科学防治与社会责任</div>
+        </div>
+
+        <div class="user-info">
+            <div class="info-row">
+                <input type="text" id="studentName" placeholder="姓名 / 学号" autocomplete="off">
+                <input type="text" id="studentClass" placeholder="班级（选填）" autocomplete="off">
+            </div>
+            <small style="color:#5c7c68;">⚕️ 你的决策路径将被记录，用于教学分析</small>
+        </div>
+
+        <div id="dynamicArea"></div>
+        <footer>依据WHO及我国结核病防治指南 · 科学决策与人文关怀模拟</footer>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- 结核病题库（15题）----------
+        const QUESTIONS = [
+            { id: 1, text: "结核病的病原体是？",
+              options: [
+                  { text: "A. 结核分枝杆菌", score: 10, warning: "" },
+                  { text: "B. 麻风分枝杆菌", score: 0, warning: "麻风杆菌引起麻风病。" },
+                  { text: "C. 肺炎链球菌", score: 0, warning: "引起大叶性肺炎。" }
+              ] },
+            { id: 2, text: "结核病最主要的传播途径是？",
+              options: [
+                  { text: "A. 呼吸道飞沫", score: 10, warning: "" },
+                  { text: "B. 消化道", score: 0, warning: "牛型结核可经消化道，但主要仍是飞沫。" },
+                  { text: "C. 血液", score: 0, warning: "非主要途径。" }
+              ] },
+            { id: 3, text: "以下哪项是诊断肺结核的金标准？",
+              options: [
+                  { text: "A. 胸部X线", score: 0, warning: "X线是重要辅助，但非确诊。" },
+                  { text: "B. 痰涂片抗酸染色", score: 8, warning: "阳性可确诊，但灵敏度有限。" },
+                  { text: "C. 痰培养", score: 10, warning: "" }
+              ] },
+            { id: 4, text: "治疗结核病的“早期、联合、适量、规律、全程”原则中，最关键的是？",
+              options: [
+                  { text: "A. 联合", score: 0, warning: "联合重要，但全程治疗更关键。" },
+                  { text: "B. 全程", score: 10, warning: "不全程易导致耐药。" },
+                  { text: "C. 适量", score: 0, warning: "" }
+              ] },
+            { id: 5, text: "初治涂阳肺结核患者的标准治疗方案（2HRZE/4HR）中，H代表什么药物？",
+              options: [
+                  { text: "A. 利福平", score: 0, warning: "R代表利福平。" },
+                  { text: "B. 异烟肼", score: 10, warning: "" },
+                  { text: "C. 乙胺丁醇", score: 0, warning: "" }
+              ] },
+            { id: 6, text: "结核病患者在治疗期间，以下哪项行为最可能导致耐药？",
+              options: [
+                  { text: "A. 规律服药", score: 0, warning: "正确行为。" },
+                  { text: "B. 症状好转后自行停药", score: 10, warning: "" },
+                  { text: "C. 定期复查", score: 0, warning: "" }
+              ] },
+            { id: 7, text: "关于卡介苗（BCG），下列说法正确的是？",
+              options: [
+                  { text: "A. 可完全预防肺结核", score: 0, warning: "主要预防儿童重症结核。" },
+                  { text: "B. 对儿童粟粒性结核和结核性脑膜炎有较好保护效果", score: 10, warning: "" },
+                  { text: "C. 成人接种效果极佳", score: 0, warning: "成人效果有限。" }
+              ] },
+            { id: 8, text: "发现同学咳嗽、咳痰超过2周，你最合理的建议是？",
+              options: [
+                  { text: "A. 建议其去校医院或定点医院查痰和胸片", score: 10, warning: "" },
+                  { text: "B. 自己购买止咳药给他", score: 0, warning: "延误诊断。" },
+                  { text: "C. 不关心，远离他", score: 0, warning: "缺乏责任意识。" }
+              ] },
+            { id: 9, text: "学校结核病防控中，对密切接触者的筛查通常采用？",
+              options: [
+                  { text: "A. 结核菌素试验（PPD）或IGRA", score: 10, warning: "" },
+                  { text: "B. 直接拍胸片", score: 0, warning: "PPD初筛后再胸片。" },
+                  { text: "C. 痰培养", score: 0, warning: "不现实。" }
+              ] },
+            { id: 10, text: "耐多药结核病（MDR-TB）的定义是对哪些药物耐药？",
+              options: [
+                  { text: "A. 异烟肼和利福平", score: 10, warning: "" },
+                  { text: "B. 链霉素和乙胺丁醇", score: 0, warning: "错误。" },
+                  { text: "C. 所有抗结核药", score: 0, warning: "那是广泛耐药。" }
+              ] },
+            { id: 11, text: "结核病患者休学/休假的条件通常是？",
+              options: [
+                  { text: "A. 痰菌阳性或传染性较强", score: 10, warning: "" },
+                  { text: "B. 只要确诊就休学", score: 0, warning: "非传染性可边治疗边上学。" },
+                  { text: "C. 无需休学", score: 0, warning: "" }
+              ] },
+            { id: 12, text: "世界防治结核病日是每年的？",
+              options: [
+                  { text: "A. 3月24日", score: 10, warning: "" },
+                  { text: "B. 4月7日", score: 0, warning: "4月7日是世界卫生日。" },
+                  { text: "C. 12月1日", score: 0, warning: "世界艾滋病日。" }
+              ] },
+            { id: 13, text: "以下哪项措施能有效减少结核菌传播？",
+              options: [
+                  { text: "A. 佩戴口罩、开窗通风", score: 10, warning: "" },
+                  { text: "B. 地面洒消毒水", score: 0, warning: "作用有限。" },
+                  { text: "C. 紫外线灯照射", score: 5, warning: "有效，但需规范使用，通风更简单。" }
+              ] },
+            { id: 14, text: "从“课程思政”角度，参与结核病防治最能体现哪种精神？",
+              options: [
+                  { text: "A. 个人英雄主义", score: 0, warning: "公共卫生强调团队和奉献。" },
+                  { text: "B. 医者仁心、消除歧视、共建健康中国", score: 10, warning: "" },
+                  { text: "C. 经济利益优先", score: 0, warning: "错误。" }
+              ] },
+            { id: 15, text: "你作为一名医学生，在结核病防治中可发挥的作用是？",
+              options: [
+                  { text: "A. 积极参与健康宣教、消除歧视、协助筛查", score: 10, warning: "" },
+                  { text: "B. 只关注自己的学业", score: 0, warning: "缺乏社会担当。" },
+                  { text: "C. 对患者避而远之", score: 0, warning: "错误态度。" }
+              ] }
+        ];
+
+        // 全局状态
+        let currentIndex = 0;
+        let userAnswers = new Array(QUESTIONS.length).fill(null);
+        let answerScores = new Array(QUESTIONS.length).fill(0);
+        let decisionLog = [];
+        let simulationFinished = false;
+
+        const dynamicArea = document.getElementById("dynamicArea");
+        const studentNameInput = document.getElementById("studentName");
+        const studentClassInput = document.getElementById("studentClass");
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function getOptionScore(qIdx, optIdx) {
+            return QUESTIONS[qIdx].options[optIdx].score;
+        }
+
+        function selectOption(optIdx) {
+            if (simulationFinished) return;
+            const q = QUESTIONS[currentIndex];
+            const selectedScore = getOptionScore(currentIndex, optIdx);
+            const warningMsg = q.options[optIdx].warning;
+
+            if (warningMsg && warningMsg.length > 0) {
+                alert("⚠️ 科学提示：\n" + warningMsg + "\n请重新选择正确做法。");
+            }
+
+            userAnswers[currentIndex] = optIdx;
+            answerScores[currentIndex] = selectedScore;
+            renderCurrentQuestion();
+        }
+
+        function resetCurrentQuestion() {
+            if (simulationFinished) return;
+            userAnswers[currentIndex] = null;
+            answerScores[currentIndex] = 0;
+            renderCurrentQuestion();
+        }
+
+        function prevQuestion() {
+            if (simulationFinished) return;
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+            } else {
+                alert("已是第一题");
+            }
+        }
+
+        function nextOrFinish() {
+            if (simulationFinished) return;
+            if (userAnswers[currentIndex] === null) {
+                alert("请先选择一项答案，再继续。");
+                return;
+            }
+
+            if (decisionLog.length <= currentIndex || decisionLog[currentIndex] === undefined) {
+                const q = QUESTIONS[currentIndex];
+                const selectedOptIdx = userAnswers[currentIndex];
+                const chosenText = q.options[selectedOptIdx].text;
+                const scoreVal = answerScores[currentIndex];
+                const warn = q.options[selectedOptIdx].warning ? "非最优选择" : "良好";
+                decisionLog[currentIndex] = {
+                    qText: q.text,
+                    chosen: chosenText,
+                    score: scoreVal,
+                    warning: warn
+                };
+            }
+
+            if (currentIndex + 1 < QUESTIONS.length) {
+                currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                finishSimulation();
+            }
+        }
+
+        function finishSimulation() {
+            if (userAnswers[currentIndex] !== null && decisionLog.length <= currentIndex) {
+                const q = QUESTIONS[currentIndex];
+                const selectedOptIdx = userAnswers[currentIndex];
+                const chosenText = q.options[selectedOptIdx].text;
+                const scoreVal = answerScores[currentIndex];
+                decisionLog[currentIndex] = {
+                    qText: q.text,
+                    chosen: chosenText,
+                    score: scoreVal,
+                    warning: q.options[selectedOptIdx].warning ? "非最优选择" : "良好"
+                };
+            }
+
+            const totalScore = answerScores.reduce(function(sum, s) { return sum + s; }, 0);
+            const maxPossible = QUESTIONS.length * 10;
+            const percent = (totalScore / maxPossible) * 100;
+            let level = "";
+            if (percent >= 85) level = "🌟 结核病防治先锋（卓越公卫素养）";
+            else if (percent >= 70) level = "✅ 良好，具备核心防治能力";
+            else if (percent >= 50) level = "⚠️ 基础达标，需加强实践知识";
+            else level = "❗ 防治知识薄弱，建议重点学习";
+
+            const visitorName = studentNameInput.value.trim() || "匿名访客";
+            const visitorClass = studentClassInput.value.trim() || "未填写班级";
+            const timestamp = new Date().toLocaleString();
+
+            let pathHtml = "<strong>📋 决策路径记录（共" + decisionLog.length + "步）</strong><br>";
+            for (var i = 0; i < decisionLog.length; i++) {
+                var log = decisionLog[i];
+                pathHtml += "<p><strong>" + (i+1) + ". " + escapeHtml(log.qText) + "</strong><br> → 选择：" + escapeHtml(log.chosen) + " (得分:" + log.score + "/10)";
+                if (log.warning !== "良好") {
+                    pathHtml += " <span style=\"color:#e67e22;\">⚠️ " + escapeHtml(log.warning) + "</span>";
+                }
+                pathHtml += "</p>";
+            }
+
+            dynamicArea.innerHTML = `
+                <div class="result-box">
+                    <div style="font-size:1.2rem; font-weight:bold;">📊 模拟完成 · 结核病防治素养报告</div>
+                    <div class="score-circle">${totalScore} / ${maxPossible}</div>
+                    <div style="text-align:center; margin:5px 0;">综合评价：${level}</div>
+                    <hr style="margin:12px 0;">
+                    <div><strong>👤 访问者信息</strong><br>姓名/学号：${escapeHtml(visitorName)}<br>班级：${escapeHtml(visitorClass)}<br>完成时间：${timestamp}</div>
+                    <div class="path-log" id="pathLog">${pathHtml}</div>
+                    <button id="restartBtn" class="warning" style="width:100%; margin-top:15px;">🔄 重新开始模拟</button>
+                    <button id="exportBtn" class="secondary" style="margin-top:10px;">📎 复制决策路径</button>
+                </div>
+            `;
+            simulationFinished = true;
+
+            var restartBtn = document.getElementById("restartBtn");
+            var exportBtn = document.getElementById("exportBtn");
+            if (restartBtn) restartBtn.addEventListener("click", resetAllSimulation);
+            if (exportBtn) exportBtn.addEventListener("click", function() {
+                var text = "【结核病防控模拟报告】\n姓名：" + visitorName + " 班级：" + visitorClass + "\n总分：" + totalScore + "/" + maxPossible + "\n决策路径：\n";
+                for (var i = 0; i < decisionLog.length; i++) {
+                    var log = decisionLog[i];
+                    text += (i+1) + ". " + log.qText + "\n   选择：" + log.chosen + " (得分:" + log.score + ")\n";
+                }
+                navigator.clipboard.writeText(text).then(function() {
+                    alert("决策路径已复制到剪贴板");
+                }).catch(function() {
+                    alert("复制失败，可手动复制");
+                });
+            });
+        }
+
+        function resetAllSimulation() {
+            currentIndex = 0;
+            for (var i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+            for (var i = 0; i < answerScores.length; i++) answerScores[i] = 0;
+            decisionLog = [];
+            simulationFinished = false;
+            renderCurrentQuestion();
+        }
+
+        function renderCurrentQuestion() {
+            if (simulationFinished) return;
+            var q = QUESTIONS[currentIndex];
+            var selectedIdx = userAnswers[currentIndex];
+            var optionsHtml = "";
+            for (var i = 0; i < q.options.length; i++) {
+                var opt = q.options[i];
+                var isSelected = (selectedIdx === i);
+                var selectedClass = isSelected ? "selected" : "";
+                var letter = String.fromCharCode(65 + i);
+                optionsHtml += `
+                    <div class="option-item ${selectedClass}" data-opt-index="${i}">
+                        <span class="option-letter">${letter}</span>
+                        <span>${escapeHtml(opt.text)}</span>
+                    </div>
+                `;
+            }
+
+            var warningMsgBox = "";
+            if (selectedIdx !== null && q.options[selectedIdx].warning) {
+                warningMsgBox = `<div class="warning-msg">⚠️ 提示：${escapeHtml(q.options[selectedIdx].warning)} <button id="resetThisBtn" class="danger" style="padding:6px 12px; margin:0;">重新回答本题</button></div>`;
+            } else if (selectedIdx !== null) {
+                warningMsgBox = `<div class="warning-msg" style="background:#e0f0e6;">✅ 已选择：${escapeHtml(q.options[selectedIdx].text)}</div>`;
+            }
+
+            dynamicArea.innerHTML = `
+                <div class="question-area">
+                    <div class="q-num">第 ${currentIndex+1} / ${QUESTIONS.length} 题</div>
+                    <div class="question-text">${escapeHtml(q.text)}</div>
+                    <div class="options-list" id="optionsContainer">
+                        ${optionsHtml}
+                    </div>
+                    ${warningMsgBox}
+                    <div class="btn-group">
+                        <button id="prevBtn" class="secondary" ${currentIndex === 0 ? 'disabled' : ''}>◀ 上一题</button>
+                        <button id="resetCurrentBtn" class="warning">↺ 重置本题</button>
+                        <button id="nextBtn" class="">${currentIndex+1 === QUESTIONS.length ? "✅ 提交并查看结果" : "下一题 ▶"}</button>
+                    </div>
+                    <div style="margin-top:12px; text-align:center;">
+                        <button id="fullRestartBtn" class="danger" style="background:#c0392b; padding:8px;">⟳ 全部重新开始</button>
+                    </div>
+                </div>
+            `;
+
+            // 绑定选项事件
+            var optionItems = document.querySelectorAll('.option-item');
+            for (var j = 0; j < optionItems.length; j++) {
+                var el = optionItems[j];
+                var idxAttr = el.getAttribute('data-opt-index');
+                if (idxAttr !== null) {
+                    el.addEventListener('click', (function(idx) {
+                        return function() { selectOption(parseInt(idx)); };
+                    })(idxAttr));
+                }
+            }
+
+            var prevBtn = document.getElementById("prevBtn");
+            var nextBtn = document.getElementById("nextBtn");
+            var resetCurrentBtn = document.getElementById("resetCurrentBtn");
+            var fullRestartBtn = document.getElementById("fullRestartBtn");
+            var resetThisBtn = document.getElementById("resetThisBtn");
+
+            if (prevBtn) prevBtn.addEventListener("click", prevQuestion);
+            if (nextBtn) nextBtn.addEventListener("click", nextOrFinish);
+            if (resetCurrentBtn) resetCurrentBtn.addEventListener("click", resetCurrentQuestion);
+            if (fullRestartBtn) fullRestartBtn.addEventListener("click", resetAllSimulation);
+            if (resetThisBtn) resetThisBtn.addEventListener("click", resetCurrentQuestion);
+        }
+
+        renderCurrentQuestion();
+    })();
+</script>
+</body>
+</html>
